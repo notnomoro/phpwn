@@ -173,13 +173,14 @@ class Log:
         if self.verbose_on:
             self._emit(f"    {self.stamp()} {c(icon('gear') + ' ' + msg, 'bgrey')}")
 
-    def phase(self, num: int, total: int, name: str, note: str = "") -> None:
+    def phase(self, num: int, total: int, name: str, note: str = "",
+              colour: str = "blue") -> None:
         """Numbered chain phase header, e.g. 01/03 DISCOVER."""
         if self.quiet:
             return
         prefix = c(self.prefix, "grey") if self.prefix else ""
-        tag = (c(f"{num:02d}", "blue", "bold") + c(f"/{total:02d}", "bgrey")
-               + " " + c(name, "white", "bold"))
+        tag = (c(f"{num:02d}", colour, "bold") + c(f"/{total:02d}", "bgrey")
+               + " " + c(name, colour, "bold"))
         self._emit(f"{prefix}{self.stamp()} {tag}"
                    + (c("  " + note, "bgrey") if note else ""))
 
@@ -236,8 +237,8 @@ BANNER_ART = (
     "  / .___//_/ /_// .___/|__/|__/  /_/ /_/",
     " /_/          /_/",
 )
-# Red-team gradient: crimson -> ember -> amber.
-BANNER_STOPS = ("#ff2e4d", "#ff4b3a", "#ff7a38", "#ffb03d")
+# Full-spectrum gradient: crimson -> ember -> amber -> cyan -> violet.
+BANNER_STOPS = ("#ff2e4d", "#ff7a38", "#ffb03d", "#56d4dd", "#d2a8ff")
 
 
 def print_banner(log: Log, version: str) -> None:
@@ -245,14 +246,14 @@ def print_banner(log: Log, version: str) -> None:
         return
     edge = "▄" * 46
     log.raw("")
-    log.raw("  " + gradient(edge, "#ff2e4d", "#ff7a38", "#ffb03d"))
+    log.raw("  " + gradient(edge, "#ff2e4d", "#ffb03d", "#56d4dd", "#d2a8ff"))
     for line in BANNER_ART:
         log.raw("  " + gradient(line, *BANNER_STOPS))
-    log.raw("  " + gradient(edge, "#ffb03d", "#ff7a38", "#ff2e4d"))
+    log.raw("  " + gradient(edge, "#d2a8ff", "#56d4dd", "#ffb03d", "#ff2e4d"))
     log.raw("   " + c(icon("bolt"), "yellow") + " "
             + c("session.upload_progress", "pink", "bold")
-            + c("  →  ", "bgrey") + c("LFI", "orange", "bold")
-            + c("  →  ", "bgrey") + c("RCE", "red", "bold"))
+            + c("  →  ", "bgrey") + c("LFI", "cyan", "bold")
+            + c("  →  ", "bgrey") + c("RCE", "lime", "bold"))
     log.raw("   " + c("✦", "violet") + " "
             + c("by notnomoro", "violet")
             + c(f" · v{version} · ", "bgrey")

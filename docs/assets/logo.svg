@@ -2,8 +2,13 @@
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ff2e4d"/>
-      <stop offset="0.55" stop-color="#ff7a38"/>
-      <stop offset="1" stop-color="#ffb03d"/>
+      <stop offset="0.4" stop-color="#ff7a38"/>
+      <stop offset="0.7" stop-color="#ffb03d"/>
+      <stop offset="1" stop-color="#56d4dd"/>
+    </linearGradient>
+    <linearGradient id="cur" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#56d4dd"/>
+      <stop offset="1" stop-color="#d2a8ff"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.42" r="0.75">
       <stop offset="0" stop-color="#ff2e4d" stop-opacity="0.22"/>
@@ -15,6 +20,6 @@
   <rect x="4" y="4" width="120" height="120" rx="26" fill="none" stroke="url(#g)" stroke-width="4"/>
   <path d="M36 44 L56 64 L36 84" fill="none" stroke="url(#g)" stroke-width="9"
         stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="64" y="76" width="26" height="9" rx="4.5" fill="url(#g)"/>
-  <circle cx="98" cy="32" r="5" fill="#ff2e4d"/>
+  <rect x="64" y="76" width="26" height="9" rx="4.5" fill="url(#cur)"/>
+  <circle cx="98" cy="32" r="5" fill="#56d4dd"/>
 </svg>
