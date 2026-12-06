@@ -1,0 +1,27 @@
+name: Idea
+description: Un caso que el toolkit debería cubrir
+labels: [enhancement]
+body:
+  - type: textarea
+    id: caso
+    attributes:
+      label: Caso
+      description: Qué sink, CMS o configuración falta y por qué la cadena actual no llega
+    validations:
+      required: true
+  - type: textarea
+    id: como
+    attributes:
+      label: Cómo se reproduciría
+      description: Un laboratorio mínimo, una petición o una referencia
+    validations:
+      required: true
+  - type: checkboxes
+    id: alcance
+    attributes:
+      label: Alcance del cambio
+      options:
+        - label: Se puede probar sin dependencias nuevas
+        - label: Afecta solo al descubrimiento
+        - label: Afecta al protocolo de la carrera
+        - label: Afecta a la post-explotación (stub, shell, revshell)

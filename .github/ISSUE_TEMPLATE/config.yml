@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Cómo funciona la cadena
+    url: https://github.com/notnomoro/phpwn/blob/main/docs/como-funciona.md
+    about: Antes de abrir un issue, revisa el protocolo y los límites
+  - name: Límites conocidos
+    url: https://github.com/notnomoro/phpwn/blob/main/docs/limites.md
+    about: Routers sin include(), disable_functions, cleanup On

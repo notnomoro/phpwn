@@ -1,0 +1,50 @@
+services:
+  # 1) Plain chain target: PHP 8.1, upload_progress on, include($_GET['page']).
+  lab:
+    image: php:8.1-apache
+    container_name: phpwn-lab
+    ports: ["127.0.0.1:8181:80"]
+    environment: {LAB_MODE: "true"}
+    volumes:
+      - ./index.php:/var/www/html/index.php:ro
+
+  # 2) Same, but session.upload_progress.cleanup is Off, so the poisoned
+  #    session file stays on disk after the request finishes.
+  cleanup-off:
+    image: php:8.1-apache
+    container_name: phpwn-cleanup-off
+    ports: ["127.0.0.1:8182:80"]
+    environment: {LAB_MODE: "true"}
+    volumes:
+      - ./index.php:/var/www/html/index.php:ro
+      - ./cleanup-off.ini:/usr/local/etc/php/conf.d/zz-cleanup.ini:ro
+
+  # 3) Sink reachable by POST body and by cookie, for --where post|cookie.
+  request:
+    image: php:8.1-apache
+    container_name: phpwn-request
+    ports: ["127.0.0.1:8184:80"]
+    environment: {LAB_MODE: "true"}
+    volumes:
+      - ./request/index.php:/var/www/html/index.php:ro
+
+  # 4) Control: a router that ignores every parameter. diagnose must say
+  #    "no sink found" here instead of burning the race.
+  no-lfi:
+    image: php:8.1-apache
+    container_name: phpwn-no-lfi
+    ports: ["127.0.0.1:8183:80"]
+    environment: {LAB_MODE: "true"}
+    volumes:
+      - ./nolfi/index.php:/var/www/html/index.php:ro
+
+  # 5) Hardened: disable_functions switches off every shell launcher, so
+  #    -c 'id' fails and only --php (eval) gets output.
+  hardened:
+    image: php:8.1-apache
+    container_name: phpwn-hardened
+    ports: ["127.0.0.1:8185:80"]
+    environment: {LAB_MODE: "true"}
+    volumes:
+      - ./index.php:/var/www/html/index.php:ro
+      - ./hardened.ini:/usr/local/etc/php/conf.d/zz-hardened.ini:ro

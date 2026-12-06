@@ -1,0 +1,53 @@
+name: Fallo
+description: Algo no funciona como dice la documentación
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Antes de enviar: prueba en el laboratorio (`lab/`) y adjunta la salida
+        de `diagnose -v`. Sin reproducción no se puede arreglar.
+  - type: input
+    id: version
+    attributes:
+      label: Versión
+      description: Salida de `phpwn --version`
+    validations:
+      required: true
+  - type: dropdown
+    id: lab
+    attributes:
+      label: ¿Pasa en el laboratorio?
+      options: ["Sí", "No", "No lo he probado", "No tengo Docker"]
+    validations:
+      required: true
+  - type: textarea
+    id: entorno
+    attributes:
+      label: Entorno
+      description: PHP, servidor, sistema, `disable_functions`, WAF o proxy por medio
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos
+      description: Comando exacto y salida. Tapa hosts y tokens si hace falta.
+      placeholder: |
+        1. phpwn diagnose ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Qué esperabas
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Algo más
+      description: Capturas, `-vv`, tráfico del proxy
+    validations:
+      required: false

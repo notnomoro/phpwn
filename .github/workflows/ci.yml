@@ -1,0 +1,124 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.11", "3.13"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Compilar
+        run: python -m compileall -q src phpwn.py
+
+      - name: Pruebas
+        run: python -m unittest discover -s tests -v
+
+      - name: Ayuda y aviso de versión
+        run: |
+          python phpwn.py --version
+          python phpwn.py --help
+
+      - name: pip install y entry point
+        run: |
+          python -m pip install --quiet .
+          phpwn --version
+
+  estilo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: ruff
+        run: |
+          python -m pip install --quiet ruff
+          ruff check --select E,F,W,B --ignore E501,E731 src phpwn.py tests scripts
+
+      - name: shellcheck
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install shellcheck
+          shellcheck scripts/*.sh
+
+  laboratorio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Levantar el servicio vulnerable
+        run: |
+          docker compose -f lab/docker-compose.yml up -d lab
+          for _ in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8181/ >/dev/null && exit 0
+            sleep 2
+          done
+          exit 1
+
+      - name: El router sin sink debe decir none
+        run: |
+          docker compose -f lab/docker-compose.yml up -d no-lfi
+          for _ in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8183/ >/dev/null && break
+            sleep 2
+          done
+          if python phpwn.py diagnose http://127.0.0.1:8183/ --json \
+               --no-evidence --max-params 4 --no-color; then
+            echo "no-lfi no debía confirmar sink"; exit 1
+          fi
+
+      - name: diagnose debe confirmar el sink
+        run: |
+          python phpwn.py diagnose http://127.0.0.1:8181/ --no-color --no-evidence
+          python phpwn.py diagnose http://127.0.0.1:8181/ --json --no-evidence \
+            | python -c 'import json,sys; assert json.load(sys.stdin)["report"]["sink"] == "confirmed"'
+
+      - name: --where post y --where cookie
+        run: |
+          docker compose -f lab/docker-compose.yml up -d request
+          for _ in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8184/ >/dev/null && break
+            sleep 2
+          done
+          python phpwn.py exploit http://127.0.0.1:8184/ --where post \
+            -c 'id -un' --no-color --no-evidence -q
+          python phpwn.py exploit http://127.0.0.1:8184/ --where cookie \
+            -c 'id -un' --no-color --no-evidence -q
+
+      - name: exploit entra por el parámetro page
+        run: |
+          python phpwn.py exploit http://127.0.0.1:8181/ -c 'id -un' \
+            --no-color --no-evidence --rate 120
+
+      - name: hardened: falla -c y entra --php
+        run: |
+          docker compose -f lab/docker-compose.yml up -d hardened
+          for _ in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8185/ >/dev/null && break
+            sleep 2
+          done
+          python phpwn.py exploit http://127.0.0.1:8185/ --php 'echo 40+2;' \
+            --no-color --no-evidence -q | tee /tmp/phpwn-hardened.out
+          grep -q "42" /tmp/phpwn-hardened.out
+
+      - name: Apagar
+        if: always()
+        run: docker compose -f lab/docker-compose.yml down -v

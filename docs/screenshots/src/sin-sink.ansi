@@ -1,0 +1,28 @@
+$ phpwn diagnose https://apibutaca.udg.mx/ --max-params 4
+
+    ␛[90m[00:00.0]␛[0m ␛[90m·␛[0m ␛[90mserver       nginx/1.18.0␛[0m
+    ␛[90m[00:00.0]␛[0m ␛[90m·␛[0m ␛[90mphp          7.3.33 (vulnerable: EOL branch, no fix was released)␛[0m
+    ␛[90m[00:00.0]␛[0m ␛[90m·␛[0m ␛[90mframework    laravel (xsrf-token)␛[0m
+    ␛[90m[00:00.0]␛[0m ␛[90m·␛[0m ␛[90msink probe via query␛[0m
+    ␛[90m[00:00.2]␛[0m ␛[90m·␛[0m ␛[90mparam family      ignored (identical 17408B)␛[0m
+    ␛[90m[00:00.3]␛[0m ␛[90m·␛[0m ␛[90mparam display     ignored (identical 17408B)␛[0m
+    ␛[90m[00:00.3]␛[0m ␛[90m·␛[0m ␛[90mparam page        ignored (identical 17408B)␛[0m
+    ␛[90m[00:00.4]␛[0m ␛[90m·␛[0m ␛[90mparam username    ignored (identical 17408B)␛[0m
+␛[90m[00:00.4]␛[0m ␛[93m▲␛[0m no parameter reacted: the target probably has no include() sink
+
+   ␛[37m🌐␛[0m ␛[37mserver     ␛[0m␛[97mnginx/1.18.0␛[0m
+   ␛[37m🐘␛[0m ␛[37mphp        ␛[0m␛[97m7.3.33␛[0m
+   ␛[37m📄␛[0m ␛[37msink       ␛[0m␛[91mno sink found␛[0m
+   ␛[37m▲␛[0m ␛[37mframework  ␛[0m␛[93mlaravel (xsrf-token)␛[0m
+
+  ␛[97;1mparam           via     result        delta␛[0m
+  ␛[37mfamily          query   ignored        +0%␛[0m   ␛[90midentical to baseline␛[0m
+  ␛[37mdisplay         query   ignored        +0%␛[0m   ␛[90midentical to baseline␛[0m
+  ␛[37mpage            query   ignored        +0%␛[0m   ␛[90midentical to baseline␛[0m
+  ␛[37musername        query   ignored        +0%␛[0m   ␛[90midentical to baseline␛[0m
+
+  ␛[36m→ ␛[0mLaravel routes every request through public/index.php, so ?page= often
+    does not exist: look for a controller that include()s a view path.
+  ␛[36m→ ␛[0mcheck /_ignition/health-check (CVE-2021-3129 - PHP 7.4/8.0 debug RCE),
+    never public by default but often left open.
+  ␛[36m→ ␛[0mturn on stack traces: force a 405/422 and read the leaked docroot.
