@@ -57,11 +57,22 @@ class Transfer(unittest.TestCase):
 class Shells(unittest.TestCase):
     def test_variants_carry_lhost_and_lport(self):
         shells = payloads.reverse_shells("10.10.14.5", 4444)
-        self.assertGreaterEqual(len(shells), 4)
+        self.assertGreaterEqual(len(shells), 8)
         for name, command in shells:
             self.assertIn("10.10.14.5", command)
             self.assertIn("4444", command)
             self.assertTrue(name)
+
+    def test_php_variant_rides_the_target_interpreter(self):
+        names = [n for n, _c in payloads.reverse_shells("h", 1)]
+        self.assertIn("php", names)
+        command = dict(payloads.reverse_shells("h", 1))["php"]
+        self.assertIn("fsockopen", command)
+
+    def test_socat_and_perl_variants_exist(self):
+        names = [n for n, _c in payloads.reverse_shells("h", 1)]
+        self.assertIn("socat", names)
+        self.assertIn("perl", names)
 
     def test_bash_first_on_unix(self):
         self.assertEqual(payloads.reverse_shells("h", 1)[0][0], "bash")

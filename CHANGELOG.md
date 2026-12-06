@@ -28,9 +28,11 @@ antes no existía.
 - **`--php` / `--php-file`**: eval de PHP puro en vez de `system()`. El stub
   pasa a tener dos ganchos (`c` para comandos, `p` para eval) y se verifica
   por `p`, así que `disable_functions` ya no cierra la puerta.
-- **`revshell`**: listener incorporado y variantes (`bash`, `nc-mkfifo`,
-  `nc -e`, `python3`, `sh`, `powershell`) disparadas en orden hasta que una
-  conecta. **`listen`**: el listener suelto, estilo netcat.
+- **`revshell`**: listener incorporado y variantes al estilo revshells.com
+  (`bash`, `sh`, `php`, `nc-mkfifo`, `nc -e`, `busybox-nc`, `socat`,
+  `python3`, `python`, `perl`, `powershell`) disparadas en orden hasta que
+  una conecta; la variante `php` casi siempre existe, porque el objetivo ya
+  corre PHP. **`listen`**: el listener suelto, estilo netcat.
 - **Shell con órdenes de post-explotación**: `.php`, `.upload`, `.download`,
   `.tty`, además de `.info` y `.cleanup`.
 - **Objetivos Windows**: confirmación con `C:/Windows/win.ini` y `boot.ini`,

