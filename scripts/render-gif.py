@@ -30,18 +30,51 @@ import sys
 from pathlib import Path
 
 PALETTE = {
-    "31": "#ff7b72", "32": "#7ee787", "33": "#f2cc60", "34": "#79c0ff",
-    "35": "#d2a8ff", "36": "#56d4dd", "37": "#b1bac4", "90": "#6e7681",
-    "91": "#ff7b72", "92": "#7ee787", "93": "#f2cc60", "94": "#79c0ff",
-    "95": "#d2a8ff", "96": "#56d4dd", "97": "#e6edf3",
-    "38;5;208": "#ffa657", "38;5;213": "#ff93c6", "38;5;154": "#b8f35b",
-    "38;5;141": "#d2a8ff",
+    "31": "#e84c40", "32": "#e0b13c", "33": "#e0b13c", "34": "#a29e96",
+    "35": "#9a9690", "36": "#e84c40", "37": "#a29e96", "90": "#78746d",
+    "91": "#e84c40", "92": "#e0b13c", "93": "#e0b13c", "94": "#a29e96",
+    "95": "#9a9690", "96": "#e84c40", "97": "#f2efe7",
+    "38;5;208": "#e0b13c", "38;5;213": "#a29e96", "38;5;154": "#e0b13c",
+    "38;5;141": "#9a9690",
 }
-FG = "#d7dde8"
-BG = "#1e1e2e"
-BAR = "#181825"
-BORDER = "#45475a"
-DOTS = ("#ff5f57", "#febc2e", "#28c840")
+FG = "#ddd8cd"
+BG = "#111111"
+BAR = "#1c1b19"
+BORDER = "#484643"
+DOTS = ("#e84c40", "#e0b13c", "#78746d")
+CURSOR = "#f2efe7"
+
+# Cabecera estilo banner: el mismo ASCII art que imprime phpwn
+# (src/phpwn/output.py) en degradado rojo -> dorado, y la cadena debajo.
+ART = (
+    "██████╗ ██╗  ██╗██████╗ ██╗    ██╗███╗   ██╗",
+    "██╔══██╗██║  ██║██╔══██╗██║    ██║████╗  ██║",
+    "██████╔╝███████║██████╔╝██║ █╗ ██║██╔██╗ ██║",
+    "██╔═══╝ ██╔══██║██╔═══╝ ██║███╗██║██║╚██╗██║",
+    "██║     ██║  ██║██║     ╚███╔███╔╝██║ ╚████║",
+    "╚═╝     ╚═╝  ╚═╝╚═╝      ╚══╝╚══╝ ╚═╝  ╚═══╝",
+)
+CHAIN = (
+    ("session.upload_progress", "#9a9690"),
+    (" → ", "#78746d"),
+    ("LFI", "#e0b13c"),
+    (" → ", "#78746d"),
+    ("RCE", "#e84c40"),
+)
+
+
+def _lerp_hex(a: str, b: str, t: float) -> str:
+    ca = (int(a[i:i + 2], 16) for i in (1, 3, 5))
+    cb = (int(b[i:i + 2], 16) for i in (1, 3, 5))
+    return "#{:02x}{:02x}{:02x}".format(
+        *(round(x + (y - x) * t) for x, y in zip(ca, cb)))
+
+
+ART_LINES = [(line, _lerp_hex("#e84c40", "#e0b13c", i / (len(ART) - 1)))
+             for i, line in enumerate(ART)]
+HEADER_CHARS = max([len(line) for line in ART]
+                   + [sum(len(text) for text, _ in CHAIN)])
+HEADER_LINES = len(ART) + 2  # arte + hueco + línea de la cadena
 FONT_SIZE = 15
 PAD_X, BAR_HEIGHT, PAD_TOP, PAD_BOTTOM = 18, 36, 12, 16
 TYPE_MS = 42          # per keystroke (2 chars per frame)
@@ -145,8 +178,10 @@ def main() -> int:
             shown.append(payload[0])
         elif kind != "pause":
             shown.append(payload)
-    width = int(PAD_X * 2 + char_w * max(40, max(len(strip(l)) for l in shown) + 2))
-    height = BAR_HEIGHT + PAD_TOP + line_h * len(shown) + PAD_BOTTOM
+    body_chars = max(max(len(strip(l)) for l in shown), HEADER_CHARS)
+    width = int(PAD_X * 2 + char_w * max(40, body_chars + 2))
+    head_h = line_h * HEADER_LINES + 10  # + separador bajo la cabecera
+    height = BAR_HEIGHT + PAD_TOP + head_h + line_h * len(shown) + PAD_BOTTOM
 
     def frame(visible: list, typing: str = "") -> "Image":
         img = Image.new("RGB", (width, height), BG)
@@ -158,8 +193,19 @@ def main() -> int:
             pen.ellipse([cx - 5, BAR_HEIGHT // 2 - 5,
                          cx + 5, BAR_HEIGHT // 2 + 5], fill=colour)
         pen.text((width / 2, BAR_HEIGHT / 2), target.stem, font=font,
-                 fill="#8b949e", anchor="mm")
+                 fill="#a29e96", anchor="mm")
         y = BAR_HEIGHT + PAD_TOP
+        for text, colour in ART_LINES:
+            pen.text((PAD_X, y), text, font=font, fill=colour)
+            y += line_h
+        y += line_h
+        x = PAD_X
+        for text, colour in CHAIN:
+            pen.text((x, y), text, font=font, fill=colour)
+            x += draw.textlength(text, font=font)
+        y += line_h
+        pen.line([PAD_X, y + 2, width - PAD_X, y + 2], fill=BORDER)
+        y += 10
         for entry in visible:
             x = PAD_X
             for text, style in spans(entry):
@@ -174,7 +220,8 @@ def main() -> int:
                          fill=style.get("colour", FG))
                 x += draw.textlength(text, font=font)
             pen.rectangle([x + 1, y, x + 1 + char_w, y + line_h - 3],
-                          fill="#e6edf3")
+                          fill=CURSOR)
+        pen.rectangle([0, 0, width - 1, height - 1], outline=BORDER)
         return img
 
     frames, delays = [], []

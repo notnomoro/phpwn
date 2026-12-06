@@ -25,17 +25,17 @@ import sys
 from pathlib import Path
 
 PALETTE = {
-    "31": "#ff7b72", "32": "#7ee787", "33": "#f2cc60", "34": "#79c0ff",
-    "35": "#d2a8ff", "36": "#56d4dd", "37": "#b1bac4", "90": "#6e7681",
-    "91": "#ff7b72", "92": "#7ee787", "93": "#f2cc60", "94": "#79c0ff",
-    "95": "#d2a8ff", "96": "#56d4dd", "97": "#e6edf3",
-    "38;5;208": "#ffa657", "38;5;213": "#ff93c6", "38;5;154": "#b8f35b",
-    "38;5;141": "#d2a8ff",
+    "31": "#e84c40", "32": "#e0b13c", "33": "#e0b13c", "34": "#a29e96",
+    "35": "#9a9690", "36": "#e84c40", "37": "#a29e96", "90": "#78746d",
+    "91": "#e84c40", "92": "#e0b13c", "93": "#e0b13c", "94": "#a29e96",
+    "95": "#9a9690", "96": "#e84c40", "97": "#f2efe7",
+    "38;5;208": "#e0b13c", "38;5;213": "#a29e96", "38;5;154": "#e0b13c",
+    "38;5;141": "#9a9690",
 }
-FG = "#d7dde8"
-BG = "#1e1e2e"
-BAR = "#181825"
-BORDER = "#45475a"
+FG = "#ddd8cd"
+BG = "#111111"
+BAR = "#1c1b19"
+BORDER = "#484643"
 FONT_SIZE = 13
 LINE_HEIGHT = 20
 PAD_X = 18
@@ -110,15 +110,15 @@ def to_svg(title: str, command: str, lines: list) -> str:
         f'a10 10 0 0 1 10 10 V{BAR_HEIGHT} H0.5 Z" fill="{BAR}"/>',
         f'  <line x1="0.5" y1="{BAR_HEIGHT}" x2="{width - 0.5}" '
         f'y2="{BAR_HEIGHT}" stroke="{BORDER}"/>',
-        '  <circle cx="19" cy="19" r="5.5" fill="#ff5f57"/>',
-        '  <circle cx="37" cy="19" r="5.5" fill="#febc2e"/>',
-        '  <circle cx="55" cy="19" r="5.5" fill="#28c840"/>',
-        f'  <text x="{width / 2}" y="23.5" fill="#8b949e" font-size="11.5" '
+        '  <circle cx="19" cy="19" r="5.5" fill="#e84c40"/>',
+        '  <circle cx="37" cy="19" r="5.5" fill="#e0b13c"/>',
+        '  <circle cx="55" cy="19" r="5.5" fill="#78746d"/>',
+        f'  <text x="{width / 2}" y="23.5" fill="#a29e96" font-size="11.5" '
         f'text-anchor="middle">{html.escape(title)}</text>',
     ]
     y = body_top + FONT_SIZE
     if command:
-        out.append(f'  <text x="{PAD_X}" y="{y}" fill="#8b949e">'
+        out.append(f'  <text x="{PAD_X}" y="{y}" fill="#a29e96">'
                    f'{html.escape(command)}</text>')
         y += LINE_HEIGHT
     for line in lines:
@@ -169,7 +169,7 @@ def to_html(title: str, command: str, lines: list) -> str:
   :root {{ color-scheme: dark; }}
   * {{ box-sizing: border-box; }}
   body {{ margin:0; padding:28px; background:
-      radial-gradient(1200px 500px at 20% -10%, #23324a 0%, #10141c 55%, #0b0e13 100%);
+      radial-gradient(1200px 500px at 20% -10%, #332417 0%, #161210 55%, #100e0c 100%);
       font-family: "DejaVu Sans Mono", "Noto Sans Mono", monospace; }}
   .win {{ width:max-content; max-width:1100px; border-radius:12px; overflow:hidden;
       background:{BG}; border:1px solid {BORDER};
@@ -177,15 +177,15 @@ def to_html(title: str, command: str, lines: list) -> str:
   .bar {{ display:flex; align-items:center; gap:8px; padding:10px 14px;
       background:{BAR}; border-bottom:1px solid {BORDER}; }}
   .dot {{ width:11px; height:11px; border-radius:50%; }}
-  .bar .t {{ margin-left:8px; color:#8b949e; font-size:12px; }}
+  .bar .t {{ margin-left:8px; color:#a29e96; font-size:12px; }}
   pre {{ margin:0; padding:18px 20px; font-size:13px; line-height:1.75;
       color:{FG}; white-space:pre; }}
-  .cmd {{ color:#8b949e; }}
+  .cmd {{ color:#a29e96; }}
 </style></head>
 <body><div class="win">
-  <div class="bar"><i class="dot" style="background:#ff5f57"></i>
-    <i class="dot" style="background:#febc2e"></i>
-    <i class="dot" style="background:#28c840"></i>
+  <div class="bar"><i class="dot" style="background:#e84c40"></i>
+    <i class="dot" style="background:#e0b13c"></i>
+    <i class="dot" style="background:#78746d"></i>
     <span class="t">{html.escape(title)}</span></div>
   <pre><span class="cmd">{cmd}</span>
 {body}</pre>

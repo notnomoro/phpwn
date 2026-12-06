@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="677" height="624" viewBox="0 0 677 624" font-family="'JetBrains Mono','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace" font-size="13">
-  <rect x="0.5" y="0.5" width="676" height="623" rx="10" fill="#1e1e2e" stroke="#45475a"/>
-  <path d="M0.5 10.5 a10 10 0 0 1 10 -10 h656 a10 10 0 0 1 10 10 V38 H0.5 Z" fill="#181825"/>
-  <line x1="0.5" y1="38" x2="676.5" y2="38" stroke="#45475a"/>
-  <circle cx="19" cy="19" r="5.5" fill="#ff5f57"/>
-  <circle cx="37" cy="19" r="5.5" fill="#febc2e"/>
-  <circle cx="55" cy="19" r="5.5" fill="#28c840"/>
-  <text x="338.5" y="23.5" fill="#8b949e" font-size="11.5" text-anchor="middle">sin-sink</text>
-  <text x="18" y="63" fill="#8b949e">$ phpwn diagnose https://apibutaca.udg.mx/ --max-params 4</text>
-  <text x="18" y="103" fill="#d7dde8"><tspan>    </tspan><tspan fill="#6e7681">[00:00.0]</tspan><tspan> </tspan><tspan fill="#6e7681">·</tspan><tspan> </tspan><tspan fill="#6e7681">server       nginx/1.18.0</tspan></text>
-  <text x="18" y="123" fill="#d7dde8"><tspan>    </tspan><tspan fill="#6e7681">[00:00.0]</tspan><tspan> </tspan><tspan fill="#6e7681">·</tspan><tspan> </tspan><tspan fill="#6e7681">php          7.3.33 (vulnerable: EOL branch, no fix was released)</tspan></text>
-  <text x="18" y="143" fill="#d7dde8"><tspan>    </tspan><tspan fill="#6e7681">[00:00.0]</tspan><tspan> </tspan><tspan fill="#6e7681">·</tspan><tspan> </tspan><tspan fill="#6e7681">framework    laravel (xsrf-token)</tspan></text>
-  <text x="18" y="163" fill="#d7dde8"><tspan>    </tspan><tspan fill="#6e7681">[00:00.0]</tspan><tspan> </tspan><tspan fill="#6e7681">·</tspan><tspan> </tspan><tspan fill="#6e7681">sink probe via query</tspan></text>
-  <text x="18" y="183" fill="#d7dde8"><tspan>    </tspan><tspan fill="#6e7681">[00:00.2]</tspan><tspan> </tspan><tspan fill="#6e7681">·</tspan><tspan> </tspan><tspan fill="#6e7681">param family      ignored (identical 17408B)</tspan></text>
-  <text x="18" y="203" fill="#d7dde8"><tspan>    </tspan><tspan fill="#6e7681">[00:00.3]</tspan><tspan> </tspan><tspan fill="#6e7681">·</tspan><tspan> </tspan><tspan fill="#6e7681">param display     ignored (identical 17408B)</tspan></text>
-  <text x="18" y="223" fill="#d7dde8"><tspan>    </tspan><tspan fill="#6e7681">[00:00.3]</tspan><tspan> </tspan><tspan fill="#6e7681">·</tspan><tspan> </tspan><tspan fill="#6e7681">param page        ignored (identical 17408B)</tspan></text>
-  <text x="18" y="243" fill="#d7dde8"><tspan>    </tspan><tspan fill="#6e7681">[00:00.4]</tspan><tspan> </tspan><tspan fill="#6e7681">·</tspan><tspan> </tspan><tspan fill="#6e7681">param username    ignored (identical 17408B)</tspan></text>
-  <text x="18" y="263" fill="#d7dde8"><tspan fill="#6e7681">[00:00.4]</tspan><tspan> </tspan><tspan fill="#f2cc60">▲</tspan><tspan> no parameter reacted: the target probably has no include() sink</tspan></text>
-  <text x="18" y="303" fill="#d7dde8"><tspan>   </tspan><tspan fill="#b1bac4">🌐</tspan><tspan> </tspan><tspan fill="#b1bac4">server     </tspan><tspan fill="#e6edf3">nginx/1.18.0</tspan></text>
-  <text x="18" y="323" fill="#d7dde8"><tspan>   </tspan><tspan fill="#b1bac4">🐘</tspan><tspan> </tspan><tspan fill="#b1bac4">php        </tspan><tspan fill="#e6edf3">7.3.33</tspan></text>
-  <text x="18" y="343" fill="#d7dde8"><tspan>   </tspan><tspan fill="#b1bac4">📄</tspan><tspan> </tspan><tspan fill="#b1bac4">sink       </tspan><tspan fill="#ff7b72">no sink found</tspan></text>
-  <text x="18" y="363" fill="#d7dde8"><tspan>   </tspan><tspan fill="#b1bac4">▲</tspan><tspan> </tspan><tspan fill="#b1bac4">framework  </tspan><tspan fill="#f2cc60">laravel (xsrf-token)</tspan></text>
-  <text x="18" y="403" fill="#d7dde8"><tspan>  </tspan><tspan fill="#e6edf3" font-weight="700">param           via     result        delta</tspan></text>
-  <text x="18" y="423" fill="#d7dde8"><tspan>  </tspan><tspan fill="#b1bac4">family          query   ignored        +0%</tspan><tspan>   </tspan><tspan fill="#6e7681">identical to baseline</tspan></text>
-  <text x="18" y="443" fill="#d7dde8"><tspan>  </tspan><tspan fill="#b1bac4">display         query   ignored        +0%</tspan><tspan>   </tspan><tspan fill="#6e7681">identical to baseline</tspan></text>
-  <text x="18" y="463" fill="#d7dde8"><tspan>  </tspan><tspan fill="#b1bac4">page            query   ignored        +0%</tspan><tspan>   </tspan><tspan fill="#6e7681">identical to baseline</tspan></text>
-  <text x="18" y="483" fill="#d7dde8"><tspan>  </tspan><tspan fill="#b1bac4">username        query   ignored        +0%</tspan><tspan>   </tspan><tspan fill="#6e7681">identical to baseline</tspan></text>
-  <text x="18" y="523" fill="#d7dde8"><tspan>  </tspan><tspan fill="#56d4dd">→ </tspan><tspan>Laravel routes every request through public/index.php, so ?page= often</tspan></text>
-  <text x="18" y="543" fill="#d7dde8"><tspan>    does not exist: look for a controller that include()s a view path.</tspan></text>
-  <text x="18" y="563" fill="#d7dde8"><tspan>  </tspan><tspan fill="#56d4dd">→ </tspan><tspan>check /_ignition/health-check (CVE-2021-3129 - PHP 7.4/8.0 debug RCE),</tspan></text>
-  <text x="18" y="583" fill="#d7dde8"><tspan>    never public by default but often left open.</tspan></text>
-  <text x="18" y="603" fill="#d7dde8"><tspan>  </tspan><tspan fill="#56d4dd">→ </tspan><tspan>turn on stack traces: force a 405/422 and read the leaked docroot.</tspan></text>
+  <rect x="0.5" y="0.5" width="676" height="623" rx="10" fill="#111111" stroke="#484643"/>
+  <path d="M0.5 10.5 a10 10 0 0 1 10 -10 h656 a10 10 0 0 1 10 10 V38 H0.5 Z" fill="#1c1b19"/>
+  <line x1="0.5" y1="38" x2="676.5" y2="38" stroke="#484643"/>
+  <circle cx="19" cy="19" r="5.5" fill="#e84c40"/>
+  <circle cx="37" cy="19" r="5.5" fill="#e0b13c"/>
+  <circle cx="55" cy="19" r="5.5" fill="#78746d"/>
+  <text x="338.5" y="23.5" fill="#a29e96" font-size="11.5" text-anchor="middle">sin-sink</text>
+  <text x="18" y="63" fill="#a29e96">$ phpwn diagnose https://apibutaca.udg.mx/ --max-params 4</text>
+  <text x="18" y="103" fill="#ddd8cd"><tspan>    </tspan><tspan fill="#78746d">[00:00.0]</tspan><tspan> </tspan><tspan fill="#78746d">·</tspan><tspan> </tspan><tspan fill="#78746d">server       nginx/1.18.0</tspan></text>
+  <text x="18" y="123" fill="#ddd8cd"><tspan>    </tspan><tspan fill="#78746d">[00:00.0]</tspan><tspan> </tspan><tspan fill="#78746d">·</tspan><tspan> </tspan><tspan fill="#78746d">php          7.3.33 (vulnerable: EOL branch, no fix was released)</tspan></text>
+  <text x="18" y="143" fill="#ddd8cd"><tspan>    </tspan><tspan fill="#78746d">[00:00.0]</tspan><tspan> </tspan><tspan fill="#78746d">·</tspan><tspan> </tspan><tspan fill="#78746d">framework    laravel (xsrf-token)</tspan></text>
+  <text x="18" y="163" fill="#ddd8cd"><tspan>    </tspan><tspan fill="#78746d">[00:00.0]</tspan><tspan> </tspan><tspan fill="#78746d">·</tspan><tspan> </tspan><tspan fill="#78746d">sink probe via query</tspan></text>
+  <text x="18" y="183" fill="#ddd8cd"><tspan>    </tspan><tspan fill="#78746d">[00:00.2]</tspan><tspan> </tspan><tspan fill="#78746d">·</tspan><tspan> </tspan><tspan fill="#78746d">param family      ignored (identical 17408B)</tspan></text>
+  <text x="18" y="203" fill="#ddd8cd"><tspan>    </tspan><tspan fill="#78746d">[00:00.3]</tspan><tspan> </tspan><tspan fill="#78746d">·</tspan><tspan> </tspan><tspan fill="#78746d">param display     ignored (identical 17408B)</tspan></text>
+  <text x="18" y="223" fill="#ddd8cd"><tspan>    </tspan><tspan fill="#78746d">[00:00.3]</tspan><tspan> </tspan><tspan fill="#78746d">·</tspan><tspan> </tspan><tspan fill="#78746d">param page        ignored (identical 17408B)</tspan></text>
+  <text x="18" y="243" fill="#ddd8cd"><tspan>    </tspan><tspan fill="#78746d">[00:00.4]</tspan><tspan> </tspan><tspan fill="#78746d">·</tspan><tspan> </tspan><tspan fill="#78746d">param username    ignored (identical 17408B)</tspan></text>
+  <text x="18" y="263" fill="#ddd8cd"><tspan fill="#78746d">[00:00.4]</tspan><tspan> </tspan><tspan fill="#e0b13c">▲</tspan><tspan> no parameter reacted: the target probably has no include() sink</tspan></text>
+  <text x="18" y="303" fill="#ddd8cd"><tspan>   </tspan><tspan fill="#a29e96">🌐</tspan><tspan> </tspan><tspan fill="#a29e96">server     </tspan><tspan fill="#f2efe7">nginx/1.18.0</tspan></text>
+  <text x="18" y="323" fill="#ddd8cd"><tspan>   </tspan><tspan fill="#a29e96">🐘</tspan><tspan> </tspan><tspan fill="#a29e96">php        </tspan><tspan fill="#f2efe7">7.3.33</tspan></text>
+  <text x="18" y="343" fill="#ddd8cd"><tspan>   </tspan><tspan fill="#a29e96">📄</tspan><tspan> </tspan><tspan fill="#a29e96">sink       </tspan><tspan fill="#e84c40">no sink found</tspan></text>
+  <text x="18" y="363" fill="#ddd8cd"><tspan>   </tspan><tspan fill="#a29e96">▲</tspan><tspan> </tspan><tspan fill="#a29e96">framework  </tspan><tspan fill="#e0b13c">laravel (xsrf-token)</tspan></text>
+  <text x="18" y="403" fill="#ddd8cd"><tspan>  </tspan><tspan fill="#f2efe7" font-weight="700">param           via     result        delta</tspan></text>
+  <text x="18" y="423" fill="#ddd8cd"><tspan>  </tspan><tspan fill="#a29e96">family          query   ignored        +0%</tspan><tspan>   </tspan><tspan fill="#78746d">identical to baseline</tspan></text>
+  <text x="18" y="443" fill="#ddd8cd"><tspan>  </tspan><tspan fill="#a29e96">display         query   ignored        +0%</tspan><tspan>   </tspan><tspan fill="#78746d">identical to baseline</tspan></text>
+  <text x="18" y="463" fill="#ddd8cd"><tspan>  </tspan><tspan fill="#a29e96">page            query   ignored        +0%</tspan><tspan>   </tspan><tspan fill="#78746d">identical to baseline</tspan></text>
+  <text x="18" y="483" fill="#ddd8cd"><tspan>  </tspan><tspan fill="#a29e96">username        query   ignored        +0%</tspan><tspan>   </tspan><tspan fill="#78746d">identical to baseline</tspan></text>
+  <text x="18" y="523" fill="#ddd8cd"><tspan>  </tspan><tspan fill="#e84c40">→ </tspan><tspan>Laravel routes every request through public/index.php, so ?page= often</tspan></text>
+  <text x="18" y="543" fill="#ddd8cd"><tspan>    does not exist: look for a controller that include()s a view path.</tspan></text>
+  <text x="18" y="563" fill="#ddd8cd"><tspan>  </tspan><tspan fill="#e84c40">→ </tspan><tspan>check /_ignition/health-check (CVE-2021-3129 - PHP 7.4/8.0 debug RCE),</tspan></text>
+  <text x="18" y="583" fill="#ddd8cd"><tspan>    never public by default but often left open.</tspan></text>
+  <text x="18" y="603" fill="#ddd8cd"><tspan>  </tspan><tspan fill="#e84c40">→ </tspan><tspan>turn on stack traces: force a 405/422 and read the leaked docroot.</tspan></text>
 </svg>
