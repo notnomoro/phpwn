@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+#
+# phpwn — payload builders: blocks, stub, shells, transfers
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
+#
 """Payload builders.
 
 Everything sent inside a session file or a stub is base64, so quotes,

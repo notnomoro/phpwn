@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+#
+# phpwn — fingerprint: PHP version, OS, phpinfo, upload progress
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
+#
 """Fingerprinting: server, PHP version, OS hint, phpinfo, upload progress.
 
 Nothing here fires the chain.  The verdict matrix only says which branch

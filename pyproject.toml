@@ -13,11 +13,18 @@ authors = [{ name = "notnomoro", url = "https://github.com/notnomoro" }]
 keywords = [
     "red team",
     "pentest",
+    "offensive-security",
     "php",
     "lfi",
     "rce",
     "session-poisoning",
+    "cve",
+    "exploit",
     "security",
+    "cli",
+    "bug-bounty",
+    "cybersecurity",
+    "ethical-hacking",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",

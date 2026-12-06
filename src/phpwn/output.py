@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+#
+# phpwn — terminal output: colour, icons, banner
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
+#
 """Terminal output: colour, icons and the banner.
 
 Human output goes to stderr so stdout stays clean for JSON, results and

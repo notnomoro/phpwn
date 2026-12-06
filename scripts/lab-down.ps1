@@ -1,4 +1,5 @@
-# Apaga el laboratorio y borra los contenedores.
+﻿# Apaga el laboratorio y borra los contenedores.
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
 [CmdletBinding()]
 param([Parameter(ValueFromRemainingArguments)][string[]]$Extra)
 

@@ -10,12 +10,16 @@
   Pre-auth RCE chain for CVE-2026-109618 / CVE-2026-109619: sink discovery
   first, then a poisoned session file, an `include()` and a shell.
 
+  *Leer antes de disparar. No exagerar. Dejar el objetivo como lo encontraste.*
+
   ![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
   ![Dependencias](https://img.shields.io/badge/dependencias-ninguna-1f9d55)
   ![Enfoque](https://img.shields.io/badge/enfoque-red%20team-c0392b)
   ![Versión](https://img.shields.io/badge/versión-1.0.0-orange)
   ![Licencia](https://img.shields.io/badge/licencia-MIT-blue)
   ![Tests](https://img.shields.io/badge/tests-68%20passing-1f9d55)
+  ![CI](https://github.com/notnomoro/phpwn/actions/workflows/ci.yml/badge.svg)
+  ![Hecho con ❤](https://img.shields.io/badge/hecho%20con-%E2%9D%A4-c0392b)
 
   ➡️ [Instalación](docs/instalacion.md) | [Comandos](docs/comandos.md) | [Laboratorio](lab/README.md) | [Reportar un problema](https://github.com/notnomoro/phpwn/issues) ⬅️
 
@@ -35,6 +39,18 @@ sesión se envenena, el stub se planta y cada comando es una sola petición.
 
 Nada de memoria, nada de subir un `.php` que el CMS sirva como texto: el
 bloque viaja en base64 dentro de la sesión y lo ejecuta el propio servidor.
+
+# 🙋 Tabla de contenidos
+
+- 🎯 [¿Qué es esto?](#-qué-es-esto)
+- ✨ [Características](#-características)
+- 🛠️ [Instalación](#️-instalación)
+- 🕹️ [Uso](#️-uso)
+- ⚙️ [Cómo funciona](#️-cómo-funciona)
+- 🧱 [Límites](#-límites)
+- 🏗️ [Construido con](#️-construido-con)
+- 🫶 [¿Por qué existe phpwn?](#-por-qué-existe-phpwn)
+- 🎪 [Código abierto](#-código-abierto)
 
 # ✨ Características
 
@@ -169,6 +185,24 @@ La lista completa, con qué hacer en cada caso, está en
 | Laboratorio | Docker Compose con PHP 8.1 + Apache, cinco servicios |
 
 Cómo encajan las piezas: [Arquitectura](docs/arquitectura.md).
+
+# 🫶 ¿Por qué existe phpwn?
+
+Porque me equivoqué una vez de la forma más instructiva posible. En una
+prueba real, contra la API de una universidad, la versión anterior de esta
+herramienta disparó veinte ventanas de carrera contra un Laravel que no
+tenía ningún `include()`. Sesenta peticiones, cero resultados. La lección
+quedó escrita en [Lo que salió mal en campo](docs/hallazgos.md): no fallaba
+el protocolo, fallaba disparar a ciegas.
+
+phpwn es esa lección convertida en herramienta. Primero se mira, se prueba y
+se clasifica; solo se dispara cuando hay algo de verdad al otro lado. Y si
+no lo hay, la herramienta lo dice en vez de fingir.
+
+Es un proyecto personal y de aprendizaje: el laboratorio, los tests y los
+docs están pensados para que cualquiera repita el experimento en casa. Si
+estás empezando en seguridad, los issues con preguntas de novato también son
+bienvenidos — yo también empecé sin saber qué era un sink.
 
 # 🎪 Código abierto
 

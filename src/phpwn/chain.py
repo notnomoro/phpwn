@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+#
+# phpwn — the race and what comes after it
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
+#
 """The race and what comes after it.
 
 :class:`Uploader` streams a slow multipart body whose

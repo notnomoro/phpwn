@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+#
+# phpwn — data model: targets, options, results
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
+#
 """Data model: targets, options, results and the shared knowledge lists."""
 
 from __future__ import annotations

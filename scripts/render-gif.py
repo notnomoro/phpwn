@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+#
+# phpwn — ANSI transcript to animated terminal GIF (dev tool)
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
+#
 """Render an .ansi transcript as an animated GIF terminal (needs Pillow).
 
     scripts/render-gif.py docs/screenshots/src/exploit-gif.ansi \
@@ -34,9 +38,9 @@ PALETTE = {
     "38;5;141": "#d2a8ff",
 }
 FG = "#d7dde8"
-BG = "#0d1117"
-BAR = "#161b22"
-BORDER = "#30363d"
+BG = "#1e1e2e"
+BAR = "#181825"
+BORDER = "#45475a"
 DOTS = ("#ff5f57", "#febc2e", "#28c840")
 FONT_SIZE = 15
 PAD_X, BAR_HEIGHT, PAD_TOP, PAD_BOTTOM = 18, 36, 12, 16

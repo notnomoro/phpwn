@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Lo que corre la CI, en local.
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+#
+# phpwn — the two flows: prepare and run_exploit
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
+#
 """The two flows every subcommand reuses.
 
 ``prepare``    — fingerprint + sink discovery (probe, diagnose, scan).

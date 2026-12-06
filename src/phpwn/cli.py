@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+#
+# phpwn — argparse, subcommands, result panels
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
+#
 """phpwn — pre-auth RCE toolkit for CVE-2026-109618 / CVE-2026-109619.
 
 Chain

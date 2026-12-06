@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+#
+# phpwn — reverse shell listener, stdlib only
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
+#
 """A small reverse-shell listener, stdlib only.
 
 `revshell` binds one of these before firing the payload; `listen` is the

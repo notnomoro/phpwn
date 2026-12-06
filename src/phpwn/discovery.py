@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+#
+# phpwn — sink discovery before the race
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
+#
 """Sink discovery.
 
 Blind toolkits pick a parameter from page scrapes and start the race.  On a

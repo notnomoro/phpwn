@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+#
+# phpwn — ANSI transcript to terminal SVG screenshot
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
+#
 """Turn a captured ANSI transcript into a terminal screenshot (SVG or HTML).
 
     phpwn diagnose ... --color always > /tmp/x.ansi
@@ -29,9 +33,9 @@ PALETTE = {
     "38;5;141": "#d2a8ff",
 }
 FG = "#d7dde8"
-BG = "#0d1117"
-BAR = "#161b22"
-BORDER = "#30363d"
+BG = "#1e1e2e"
+BAR = "#181825"
+BORDER = "#45475a"
 FONT_SIZE = 13
 LINE_HEIGHT = 20
 PAD_X = 18

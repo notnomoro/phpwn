@@ -1,4 +1,5 @@
 ﻿# Levanta el laboratorio y espera a que responda.
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
 # Uso: scripts\lab-up.ps1 [servicio ...]   (servicio: lab | cleanup-off | request | no-lfi | hardened)
 [CmdletBinding()]
 param([string[]]$Services)

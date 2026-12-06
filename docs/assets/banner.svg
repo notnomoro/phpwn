@@ -29,13 +29,18 @@
   <ellipse cx="1050" cy="120" rx="420" ry="330" fill="url(#glowR)"/>
 
   <!-- logo -->
-  <g transform="translate(118,182) scale(2.15)">
-    <rect x="4" y="4" width="120" height="120" rx="26" fill="#0d1017"/>
-    <rect x="4" y="4" width="120" height="120" rx="26" fill="none" stroke="url(#g)" stroke-width="4"/>
-    <path d="M36 44 L56 64 L36 84" fill="none" stroke="url(#g)" stroke-width="9"
-          stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="64" y="76" width="26" height="9" rx="4.5" fill="url(#cur)"/>
-    <circle cx="98" cy="32" r="5" fill="#56d4dd"/>
+  <g transform="translate(118,182)">
+    <rect x="8" y="8" width="258" height="258" rx="56" fill="#0d1017"/>
+    <rect x="8" y="8" width="258" height="258" rx="56" fill="none" stroke="url(#g)" stroke-width="8"/>
+    <g transform="translate(33,31) scale(0.408)">
+      <path d="M172 133L207 88H305L340 133L395 124L435 167V246L391 295L337 278L302 256V291L356 344L244 424L215 383L282 336L244 300L216 256L175 278L121 295L77 246V167L117 124L172 133Z"
+            fill="#202A33" stroke="url(#g)" stroke-width="20" stroke-linejoin="round"/>
+      <path d="M137 168L169 175L184 231" stroke="#42515C" stroke-width="14" stroke-linecap="square"/>
+      <path d="M375 168L343 175L328 231" stroke="#42515C" stroke-width="14" stroke-linecap="square"/>
+      <path d="M211 208L231 217" stroke="url(#g)" stroke-width="14" stroke-linecap="square"/>
+      <path d="M281 217L301 208" stroke="url(#g)" stroke-width="14" stroke-linecap="square"/>
+    </g>
+    <circle cx="210" cy="68" r="10" fill="#56d4dd"/>
   </g>
 
   <!-- wordmark -->

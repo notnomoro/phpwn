@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Levanta el laboratorio y espera a que responda.
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
 # Uso: scripts/lab-up.sh [servicio]   (servicio: lab | cleanup-off | request | no-lfi | hardened)
 set -euo pipefail
 

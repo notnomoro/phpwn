@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+#
+# phpwn — the single network door: HTTP client, sockets, CONNECT
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
+#
 """The single network door.
 
 Everything (fingerprint, discovery, poller, stub) goes through

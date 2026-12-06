@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Repo entry point: python3 phpwn.py <command> ..."""
+# phpwn — repo entry point: python3 phpwn.py <command> ...
+# © 2026 notnomoro — MIT — https://github.com/notnomoro/phpwn
 import os
 import sys
 
