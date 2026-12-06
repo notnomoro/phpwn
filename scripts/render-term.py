@@ -27,13 +27,13 @@ from pathlib import Path
 # Colores tal y como los emite phpwn (src/phpwn/output.py: COLOURS).
 PALETTE = {
     "31": "#ff7b72", "32": "#7ee787", "33": "#f2cc60", "34": "#79c0ff",
-    "35": "#d2a8ff", "36": "#56d4dd", "37": "#b1bac4", "90": "#6e7681",
+    "35": "#d2a8ff", "36": "#56d4dd", "37": "#c9d4e0", "90": "#8b949e",
     "91": "#ff7b72", "92": "#7ee787", "93": "#f2cc60", "94": "#79c0ff",
-    "95": "#d2a8ff", "96": "#56d4dd", "97": "#e6edf3",
+    "95": "#d2a8ff", "96": "#56d4dd", "97": "#ffffff",
     "38;5;208": "#ffa657", "38;5;213": "#ff93c6", "38;5;154": "#b8f35b",
     "38;5;141": "#d2a8ff",
 }
-FG = "#d7dde8"
+FG = "#e2e9f2"
 BG = "#111111"
 BAR = "#1c1b19"
 BORDER = "#484643"
@@ -176,9 +176,9 @@ def to_svg(title: str, command: str, lines: list) -> str:
         f'a10 10 0 0 1 10 10 V{BAR_HEIGHT} H0.5 Z" fill="{BAR}"/>',
         f'  <line x1="0.5" y1="{BAR_HEIGHT}" x2="{width - 0.5}" '
         f'y2="{BAR_HEIGHT}" stroke="{BORDER}"/>',
-        '  <circle cx="19" cy="19" r="5.5" fill="#e84c40"/>',
-        '  <circle cx="37" cy="19" r="5.5" fill="#e0b13c"/>',
-        '  <circle cx="55" cy="19" r="5.5" fill="#78746d"/>',
+        '  <circle cx="19" cy="19" r="5.5" fill="#ff5f57"/>',
+        '  <circle cx="37" cy="19" r="5.5" fill="#febc2e"/>',
+        '  <circle cx="55" cy="19" r="5.5" fill="#28c840"/>',
         f'  <text x="{width / 2}" y="23.5" fill="#a29e96" font-size="11.5" '
         f'text-anchor="middle">{html.escape(title)}</text>',
     ]
@@ -249,9 +249,9 @@ def to_html(title: str, command: str, lines: list) -> str:
   .cmd {{ color:#a29e96; }}
 </style></head>
 <body><div class="win">
-  <div class="bar"><i class="dot" style="background:#e84c40"></i>
-    <i class="dot" style="background:#e0b13c"></i>
-    <i class="dot" style="background:#78746d"></i>
+  <div class="bar"><i class="dot" style="background:#ff5f57"></i>
+    <i class="dot" style="background:#febc2e"></i>
+    <i class="dot" style="background:#28c840"></i>
     <span class="t">{html.escape(title)}</span></div>
   <pre><span class="cmd">{cmd}</span>
 {body}</pre>

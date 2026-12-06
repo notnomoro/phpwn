@@ -32,17 +32,17 @@ from pathlib import Path
 # Colores tal y como los emite phpwn (src/phpwn/output.py: COLOURS).
 PALETTE = {
     "31": "#ff7b72", "32": "#7ee787", "33": "#f2cc60", "34": "#79c0ff",
-    "35": "#d2a8ff", "36": "#56d4dd", "37": "#b1bac4", "90": "#6e7681",
+    "35": "#d2a8ff", "36": "#56d4dd", "37": "#c9d4e0", "90": "#8b949e",
     "91": "#ff7b72", "92": "#7ee787", "93": "#f2cc60", "94": "#79c0ff",
-    "95": "#d2a8ff", "96": "#56d4dd", "97": "#e6edf3",
+    "95": "#d2a8ff", "96": "#56d4dd", "97": "#ffffff",
     "38;5;208": "#ffa657", "38;5;213": "#ff93c6", "38;5;154": "#b8f35b",
     "38;5;141": "#d2a8ff",
 }
-FG = "#d7dde8"
+FG = "#e2e9f2"
 BG = "#111111"
 BAR = "#1c1b19"
 BORDER = "#484643"
-DOTS = ("#e84c40", "#e0b13c", "#78746d")
+DOTS = ("#ff5f57", "#febc2e", "#28c840")
 CURSOR = "#f2efe7"
 
 # Réplica del banner que imprime phpwn al arrancar (src/phpwn/output.py):
