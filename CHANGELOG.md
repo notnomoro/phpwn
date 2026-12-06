@@ -2,12 +2,12 @@
 
 ## [1.0.0] - 2026-12-06
 
-Primera publicación. phpwn toma la cadena de
-[php2shell](https://github.com/notnomoro/php2shell) 1.2.0 y la rehace como
-paquete: módulos pequeños, `pip install`, y una capa de post-explotación que
-antes no existía.
+Primera publicación. phpwn toma la cadena conocida como **php2shell**
+(`session.upload_progress` → LFI → RCE) y la rehace como paquete: módulos
+pequeños, `pip install`, y una capa de post-explotación que antes no
+existía.
 
-### La cadena (heredada)
+### La cadena
 
 - Envenenado de `session.upload_progress` → LFI → RCE, con nonce y base64.
 - `diagnose`: matriz parámetro a parámetro; `confirmed` solo con lectura real

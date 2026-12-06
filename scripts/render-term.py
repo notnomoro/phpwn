@@ -24,15 +24,16 @@ import re
 import sys
 from pathlib import Path
 
+# Colores tal y como los emite phpwn (src/phpwn/output.py: COLOURS).
 PALETTE = {
-    "31": "#e84c40", "32": "#e0b13c", "33": "#e0b13c", "34": "#a29e96",
-    "35": "#9a9690", "36": "#e84c40", "37": "#a29e96", "90": "#78746d",
-    "91": "#e84c40", "92": "#e0b13c", "93": "#e0b13c", "94": "#a29e96",
-    "95": "#9a9690", "96": "#e84c40", "97": "#f2efe7",
-    "38;5;208": "#e0b13c", "38;5;213": "#a29e96", "38;5;154": "#e0b13c",
-    "38;5;141": "#9a9690",
+    "31": "#ff7b72", "32": "#7ee787", "33": "#f2cc60", "34": "#79c0ff",
+    "35": "#d2a8ff", "36": "#56d4dd", "37": "#b1bac4", "90": "#6e7681",
+    "91": "#ff7b72", "92": "#7ee787", "93": "#f2cc60", "94": "#79c0ff",
+    "95": "#d2a8ff", "96": "#56d4dd", "97": "#e6edf3",
+    "38;5;208": "#ffa657", "38;5;213": "#ff93c6", "38;5;154": "#b8f35b",
+    "38;5;141": "#d2a8ff",
 }
-FG = "#ddd8cd"
+FG = "#d7dde8"
 BG = "#111111"
 BAR = "#1c1b19"
 BORDER = "#484643"
@@ -74,8 +75,11 @@ def spans(line: str) -> list:
         if "2" in codes:
             style["dim"] = True
         joined = ";".join(codes)
+        core = ";".join(n for n in codes if n not in ("0", "1", "2"))
         if joined in PALETTE:
             style["colour"] = PALETTE[joined]
+        elif core in PALETTE:
+            style["colour"] = PALETTE[core]
         elif codes and codes[0] == "38" and len(codes) >= 3 and codes[1] == "5":
             style["colour"] = xterm256(int(codes[2]))
         elif codes and codes[0] == "38" and len(codes) >= 5 and codes[1] == "2":
@@ -91,6 +95,68 @@ def spans(line: str) -> list:
 
 def visible_len(line: str) -> int:
     return len(SGR.sub("", line))
+
+
+# Réplica del banner que imprime phpwn al arrancar (src/phpwn/output.py):
+# arte slant con degradado de espectro completo, idéntico al real.
+ART = (
+    "           __",
+    "     ____ / /_  ____  _      __  ____",
+    "    / __ \\/ __ \\/ __ \\| | /| / // __ \\",
+    "   / /_/ // / / // /_/ /| |/ |/ / / / /",
+    "  / .___//_/ /_// .___/|__/|__/  /_/ /_/",
+    " /_/          /_/",
+)
+ART_STOPS = ("#ff2e4d", "#ff7a38", "#ffb03d", "#56d4dd", "#d2a8ff")
+EDGE_STOPS = ("#ff2e4d", "#ffb03d", "#56d4dd", "#d2a8ff")
+
+
+def tool_version() -> str:
+    try:
+        pyproject = Path(__file__).resolve().parent.parent / "pyproject.toml"
+        match = re.search(r'(?m)^version\s*=\s*"([^"]+)"',
+                          pyproject.read_text(encoding="utf-8"))
+        if match:
+            return match.group(1)
+    except OSError:
+        pass
+    return "1.0.0"
+
+
+def banner_ansi() -> list:
+    """El banner de phpwn como líneas ANSI, igual que sale de la terminal."""
+    def grad(text: str, stops: tuple) -> str:
+        span = max(1, len(text) - 1)
+        out = []
+        for i, ch in enumerate(text):
+            if ch == " ":
+                out.append(ch)
+                continue
+            colour = stops[min(len(stops) - 1, i * len(stops) // (span + 1))]
+            r, g, b = (int(colour[j:j + 2], 16) for j in (1, 3, 5))
+            out.append(f"\x1b[38;2;{r};{g};{b}m{ch}\x1b[0m")
+        return "".join(out)
+
+    def c(text: str, code: str, bold: bool = False) -> str:
+        return f"\x1b[{code}{';1' if bold else ''}m{text}\x1b[0m"
+
+    edge = "▄" * 46
+    lines = ["", "  " + grad(edge, EDGE_STOPS)]
+    lines += ["  " + grad(line, ART_STOPS) for line in ART]
+    lines.append("  " + grad(edge, tuple(reversed(EDGE_STOPS))))
+    lines.append("   " + c("*", "33") + " "
+                 + c("session.upload_progress", "38;5;213", bold=True)
+                 + c("  →  ", "90") + c("LFI", "36", bold=True)
+                 + c("  →  ", "90") + c("RCE", "38;5;154", bold=True))
+    lines.append("   " + c("by notnomoro", "38;5;141")
+                 + c(f" · v{tool_version()} · ", "90")
+                 + c("automatic sink discovery and command execution", "90"))
+    lines.append("   " + c("XX", "31") + " "
+                 + c("CVE-2026-109618", "33") + c(" · ", "90")
+                 + c("CVE-2026-109619", "33"))
+    lines.append("   " + c("authorized testing only", "90"))
+    lines.append("")
+    return lines
 
 
 def to_svg(title: str, command: str, lines: list) -> str:
@@ -206,6 +272,8 @@ def main() -> int:
     lines = raw.replace("␛", "\x1b").splitlines()
     command = lines[0] if lines and lines[0].startswith("$ ") else ""
     rest = lines[1:] if command else lines
+    # El banner de phpwn va tras el comando tecleado, como en la terminal.
+    rest = banner_ansi() + rest
     title = target.stem
     target.parent.mkdir(parents=True, exist_ok=True)
     if as_html:
